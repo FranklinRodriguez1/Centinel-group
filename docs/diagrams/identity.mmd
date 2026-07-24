@@ -1,0 +1,14 @@
+```mermaid
+flowchart TB
+  subgraph AuthN
+    MI[Managed Identity App Service]
+    AAD[Microsoft Entra ID]
+    MI -->|token| AAD
+  end
+  subgraph AuthZ
+    RBAC[Role assignments Bicep]
+    Storage[Storage data plane]
+    RBAC --> Storage
+  end
+  MI --> RBAC
+```

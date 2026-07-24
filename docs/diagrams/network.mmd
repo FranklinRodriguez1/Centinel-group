@@ -1,0 +1,14 @@
+```mermaid
+flowchart LR
+  Client --> AppService
+  subgraph VNet["vnet-centinela-dev"]
+    subgraph snetApp["snet-app /26"]
+      AppService[App Service Next.js]
+    end
+    subgraph snetData["snet-data /24"]
+      FutureDB[(DB sem.2)]
+    end
+  end
+  AppService -->|443 service endpoint| Storage[Blob + Queue]
+  Storage -.->|Deny Internet| Internet((Internet))
+```
