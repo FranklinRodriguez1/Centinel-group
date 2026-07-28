@@ -10,8 +10,8 @@ Documento vivo — semanas 1–3.
 
 ## ADR-002 — IaC
 
-- **Decisión:** Bicep + scripts PowerShell (`deploy` / `shutdown` / `destroy`).
-- **Motivo:** CLI de plataforma + plantillas declarativas; Windows-first.
+- **Decisión:** Scripts PowerShell + **Azure CLI** (`deploy` / `shutdown` / `destroy`). Valores solo en `variables.ps1`.
+- **Motivo:** Cumple el requisito de aprovisionar con la CLI de la plataforma; Windows-first; idempotencia documentada.
 - **Estado:** Aceptada.
 
 ## ADR-003 — Aislamiento de datos

@@ -1,7 +1,12 @@
-<#
+﻿<#
 .SYNOPSIS
-    Delete the resource group (closure validation §4 step 1). Irreversible for RG contents.
+    Elimina el grupo de recursos completo (validación de cierre §4.1).
 #>
+[CmdletBinding()]
+param(
+    [switch]$Yes
+)
+
 $ErrorActionPreference = "Stop"
 
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -9,11 +14,15 @@ $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $cfg = Get-CentinelaConfig
 
 Write-Host "==> DESTROY resource group $($cfg.ResourceGroup)" -ForegroundColor Red
-$confirm = Read-Host "Type the resource group name to confirm"
-if ($confirm -ne $cfg.ResourceGroup) {
-    Write-Host "Aborted." -ForegroundColor Yellow
-    exit 1
+
+if (-not $Yes) {
+    $confirm = Read-Host "Escribe el nombre del resource group para confirmar"
+    if ($confirm -ne $cfg.ResourceGroup) {
+        Write-Host "Abortado." -ForegroundColor Yellow
+        exit 1
+    }
 }
 
 az group delete --name $cfg.ResourceGroup --yes --no-wait
-Write-Host "==> Delete requested (async). Verify with: az group show -n $($cfg.ResourceGroup)"
+Write-Host "==> Eliminación solicitada (async)."
+Write-Host "    Verificar: az group show -n $($cfg.ResourceGroup)"

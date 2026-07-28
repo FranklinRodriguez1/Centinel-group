@@ -1,6 +1,6 @@
 using 'main.bicep'
 
-param location = 'eastus'
+param location = 'centralus'
 param project = 'centinela'
 param environment = 'dev'
 
